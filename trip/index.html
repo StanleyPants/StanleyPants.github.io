@@ -49,9 +49,11 @@ footer a{color:var(--pink);font-weight:600}
 #gate h1{margin:0}
 #picks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,2vw,20px);width:min(100%,840px)}
 #picks button{padding:0;border:4px solid var(--card);border-radius:20px;overflow:hidden;background:var(--card);cursor:pointer;aspect-ratio:1}
-#picks button:hover{border-color:var(--pink)}
+#picks button:disabled{cursor:default}
+#picks button:enabled:hover{border-color:var(--pink)}
 #picks button:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
-#picks img{display:block;width:100%;height:100%;object-fit:cover}
+#picks img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover}
+.reel{will-change:transform}
 #gate p{margin:0;min-height:1.5em;font-weight:600;font-size:18px}
 </style></head><body>
 <div id="gate"><h1>Who is the cutest?</h1><div id="picks"></div><p id="msg" role="status">Tap on the right answer to enter</p></div>
@@ -67,16 +69,34 @@ const lock=()=>{root.classList.add('locked');document.getElementById('msg').text
 // Ask again after 10 minutes without a tap, scroll or key press.
 const check=()=>{if(!root.classList.contains('locked')&&Date.now()-last>=idle){lock();return true}};
 const active=()=>{if(!check())last=Date.now()};
-const deal=()=>{
- const two=mix(Array.from({length:people},(_,i)=>`p${pad(i+1)}`)).slice(0,2);
- const box=document.getElementById('picks');box.replaceChildren();
- mix([`dog${n(dogs)+1}`,...two]).forEach((f,i)=>{
-  const b=document.createElement('button'),m=new Image();
-  b.type='button';m.alt=`Photo ${i+1}`;m.width=m.height=480;m.src=`photos/${f}.jpg`;b.append(m);
+const all=[...Array.from({length:people},(_,i)=>`p${pad(i+1)}`),...Array.from({length:dogs},(_,i)=>`dog${i+1}`)];
+const calm=matchMedia('(prefers-reduced-motion:reduce)');
+let spin=0;
+// Slot machine: each photo sits on top of a strip of others that rolls past, stopping left to right.
+const deal=async()=>{
+ const id=++spin,box=document.getElementById('picks'),still=calm.matches;
+ const three=mix([`dog${n(dogs)+1}`,...mix(all.slice(0,people)).slice(0,2)]);
+ const extra=still?[]:mix(all.filter(f=>!three.includes(f))).slice(0,6);
+ const pic=(f,alt)=>{const m=new Image();m.alt=alt;m.width=m.height=480;m.src=`photos/${f}.jpg`;return m};
+ const reels=three.map((f,i)=>{
+  const b=document.createElement('button'),strip=document.createElement('div'),m=pic(f,`Photo ${i+1}`);
+  const roll=extra.map((_,k)=>extra[(k+i*2)%extra.length]);
+  m.className='pick';b.type='button';b.disabled=true;strip.className='reel';
+  strip.append(m,...[...roll,...roll].map(x=>pic(x,'')));b.append(strip);
   b.onclick=()=>{
    if(f.startsWith('dog')){open();scrollTo(0,0)}
    else{document.getElementById('msg').textContent='Nope. Try again!';deal()}
-  };box.append(b)})};
+  };
+  strip.style.transform=`translateY(-${100*(strip.childElementCount-1)/strip.childElementCount}%)`;
+  return{b,strip}});
+ box.replaceChildren(...reels.map(x=>x.b));
+ // Start once the photos are in, but never wait long on a slow connection.
+ await Promise.race([Promise.allSettled([...box.querySelectorAll('img')].map(m=>m.decode())),new Promise(k=>setTimeout(k,2500))]);
+ if(id!==spin)return;
+ await Promise.allSettled(reels.map(({strip},i)=>{
+  const from=strip.style.transform;strip.style.transform='';
+  return still?0:strip.animate([{transform:from},{transform:'none'}],{duration:1200+i*600,easing:'cubic-bezier(.2,.55,.25,1)'}).finished}));
+ if(id===spin)for(const{b}of reels)b.disabled=false};
 deal();
 // Ask again when a phone restores the page from memory.
 addEventListener('pageshow',e=>{if(e.persisted)lock()});
