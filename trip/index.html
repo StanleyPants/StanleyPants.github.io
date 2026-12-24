@@ -95,7 +95,7 @@ footer a{color:var(--pink);font-weight:600}
 <div id="wrong"><svg viewBox="0 0 100 100" role="img" aria-label="Wrong answer"><path d="M16 16l68 68M84 16L16 84" stroke="#fff" stroke-width="25"/><path d="M16 16l68 68M84 16L16 84" stroke="#e0101b" stroke-width="18"/></svg></div></div>
 <script>{
 // A fun door, not real security. dogs are always right; one dog and two people show each time.
-const root=document.documentElement,dogs=5,people=41;
+const root=document.documentElement,dogs=5,people=42;
 const n=k=>Math.floor(Math.random()*k),pad=i=>String(i).padStart(2,'0');
 const mix=a=>{for(let i=a.length-1;i>0;i--){const j=n(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
 const idle=10*60*1000;
