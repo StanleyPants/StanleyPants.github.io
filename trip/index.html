@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8">
+<html lang="en" class="locked"><head><meta charset="utf-8">
 <title>Playa del Carmen trip</title>
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="referrer" content="no-referrer">
@@ -44,7 +44,37 @@ footer p{margin:4px 0 0}
 footer a{color:var(--pink);font-weight:600}
 @media(max-width:640px){nav{grid-template-columns:repeat(4,minmax(0,1fr))}section{grid-template-columns:minmax(0,1fr);gap:16px}li{grid-template-columns:86px minmax(0,1fr);gap:12px}time{font-size:17px}header{background:var(--sky1);display:flex;flex-direction:column-reverse}header div{position:static;max-width:none;padding:24px 16px 12px}header svg{height:270px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+#gate{display:none}
+.locked>body>:not(#gate){display:none}
+.locked #gate{display:grid;align-content:center;justify-items:center;gap:20px;min-height:100svh;padding:24px 16px;text-align:center}
+#gate h1{margin:0}
+#picks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,2vw,20px);width:min(100%,840px)}
+#picks button{padding:0;border:4px solid var(--card);border-radius:20px;overflow:hidden;background:var(--card);cursor:pointer;aspect-ratio:1}
+#picks button:hover{border-color:var(--pink)}
+#picks button:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+#picks img{display:block;width:100%;height:100%;object-fit:cover}
+#gate p{margin:0;min-height:1.5em;font-weight:600;font-size:18px}
 </style></head><body>
+<div id="gate"><h1>Who is cutest?</h1><div id="picks"></div><p id="msg" role="status">Tap a photo to see the trip.</p></div>
+<script>{
+// A fun door, not real security. dogs are always right; one dog and two people show each time.
+const root=document.documentElement,dogs=5,people=12;
+const n=k=>Math.floor(Math.random()*k),pad=i=>String(i).padStart(2,'0');
+const mix=a=>{for(let i=a.length-1;i>0;i--){const j=n(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+const open=()=>{root.classList.remove('locked');document.getElementById('gate').remove()};
+let seen=false;try{seen=localStorage.getItem('trip-open')==='1'}catch{}
+const deal=()=>{
+ const two=mix(Array.from({length:people},(_,i)=>`p${pad(i+1)}`)).slice(0,2);
+ const box=document.getElementById('picks');box.replaceChildren();
+ mix([`dog${n(dogs)+1}`,...two]).forEach((f,i)=>{
+  const b=document.createElement('button'),m=new Image();
+  b.type='button';m.alt=`Photo ${i+1}`;m.width=m.height=480;m.src=`photos/${f}.jpg`;b.append(m);
+  b.onclick=()=>{
+   if(f.startsWith('dog')){try{localStorage.setItem('trip-open','1')}catch{}open();scrollTo(0,0)}
+   else{document.getElementById('msg').textContent='Nope. Try again!';deal()}
+  };box.append(b)})};
+seen?open():deal();
+}</script>
 <header>
 <svg viewBox="0 0 1200 520" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
 <defs><linearGradient id="k" x2="0" y2="1"><stop style="stop-color:var(--sky1)"/><stop offset="1" style="stop-color:var(--sky2)"/></linearGradient><linearGradient id="s" x2="0" y2="1"><stop style="stop-color:var(--sea1)"/><stop offset="1" style="stop-color:var(--sea2)"/></linearGradient></defs>
