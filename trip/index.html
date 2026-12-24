@@ -24,10 +24,12 @@ nav b{font-size:22px}
 nav a.on{background:var(--pink);color:light-dark(#fff,#2b0615)}
 a:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
 #now{font-size:18px;margin:22px 0 8px}
-#rooms{padding:4px 0 28px}
-dl{margin:14px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:0 24px}
-dl div{border-top:2px solid var(--line);padding:8px 0 10px}
-dt{font-weight:600}dd{margin:0;font-weight:800;font-size:20px;font-variant-numeric:tabular-nums}
+#rooms{padding:0 0 18px}
+#rooms h2{font-size:22px}
+dl{margin:6px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:0 18px}
+@media(min-width:345px) and (max-width:640px){dl{grid-template-columns:auto auto}}
+dl div{border-top:1px solid var(--line);padding:3px 0;display:flex;justify-content:space-between;gap:6px;font-size:15px;white-space:nowrap}
+dt{font-weight:600}dd{margin:0;font-weight:800;font-variant-numeric:tabular-nums}
 section{display:grid;grid-template-columns:190px minmax(0,1fr);gap:24px;padding:28px 0;border-top:2px solid var(--line)}
 h2{font:400 28px/1.1 Shrikhand,Georgia,serif;margin:0}
 h2 small{display:block;font:600 15px/1.4 Figtree,system-ui,sans-serif;color:var(--soft);margin-top:4px}
@@ -142,7 +144,7 @@ document.addEventListener('visibilitychange',check);addEventListener('focus',che
 <div><h1>Playa del Carmen</h1><p>Tuesday, Dec 22 to Tuesday, Dec 29, 2026<br>7 nights, all inclusive</p></div>
 </header>
 <main>
-<div id="rooms"><h2>Room numbers</h2><dl><div><dt>The Jackays</dt><dd>3034 / 3035</dd></div><div><dt>The Ronis</dt><dd>3037</dd></div><div><dt>The Tals</dt><dd>3038 / 3039</dd></div><div><dt>The Shmuliks</dt><dd>9020</dd></div><div><dt>The Ruthie</dt><dd>9023</dd></div><div><dt>The Ginas</dt><dd>9024</dd></div><div><dt>The Justins</dt><dd>9114</dd></div><div><dt>The Marbs</dt><dd>9120</dd></div><div><dt>The Nanettes</dt><dd>9124</dd></div></dl></div>
+<div id="rooms"><h2>Room numbers</h2><dl><div><dt>The Jackays</dt><dd>3034/3035</dd></div><div><dt>The Ronis</dt><dd>3037</dd></div><div><dt>The Tals</dt><dd>3038/3039</dd></div><div><dt>The Shmuliks</dt><dd>9020</dd></div><div><dt>The Ruthie</dt><dd>9023</dd></div><div><dt>The Ginas</dt><dd>9024</dd></div><div><dt>The Justins</dt><dd>9114</dd></div><div><dt>The Marbs</dt><dd>9120</dd></div><div><dt>The Nanettes</dt><dd>9124</dd></div></dl></div>
 <nav aria-label="Days" id="nav"></nav>
 <p id="now"></p>
 <div id="days"></div>
