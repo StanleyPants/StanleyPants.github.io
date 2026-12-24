@@ -54,18 +54,25 @@ footer a{color:var(--pink);font-weight:600}
 #picks button:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
 #picks img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover}
 .reel{will-change:transform}
+#wrong{position:fixed;inset:0;display:none;place-items:center;pointer-events:none}
+#wrong.on{display:grid}
+#wrong svg{width:min(82vw,70svh,460px);animation:slam .3s cubic-bezier(.2,1.6,.4,1)}
+#wrong path{fill:none;stroke-linecap:round}
+@keyframes slam{from{transform:scale(1.9) rotate(-14deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){#wrong svg{animation:none}}
 #gate p{margin:0;min-height:1.5em;font-weight:600;font-size:18px}
 </style></head><body>
-<div id="gate"><h1>Who is the cutest?</h1><div id="picks"></div><p id="msg" role="status">Tap on the right answer to enter</p></div>
+<div id="gate"><h1>Who is the cutest?</h1><div id="picks"></div><p>Tap on the right answer to enter</p>
+<div id="wrong"><svg viewBox="0 0 100 100" role="img" aria-label="Wrong answer"><path d="M16 16l68 68M84 16L16 84" stroke="#fff" stroke-width="25"/><path d="M16 16l68 68M84 16L16 84" stroke="#e0101b" stroke-width="18"/></svg></div></div>
 <script>{
 // A fun door, not real security. dogs are always right; one dog and two people show each time.
 const root=document.documentElement,dogs=5,people=41;
 const n=k=>Math.floor(Math.random()*k),pad=i=>String(i).padStart(2,'0');
 const mix=a=>{for(let i=a.length-1;i>0;i--){const j=n(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
-const hint='Tap on the right answer to enter',idle=10*60*1000;
+const idle=10*60*1000;
 let last=0;
 const open=()=>{last=Date.now();root.classList.remove('locked')};
-const lock=()=>{root.classList.add('locked');document.getElementById('msg').textContent=hint;deal();scrollTo(0,0)};
+const lock=()=>{root.classList.add('locked');deal();scrollTo(0,0)};
 // Ask again after 10 minutes without a tap, scroll or key press.
 const check=()=>{if(!root.classList.contains('locked')&&Date.now()-last>=idle){lock();return true}};
 const active=()=>{if(!check())last=Date.now()};
@@ -86,7 +93,11 @@ const load=()=>{
   strip.append(m,...[...roll,...roll].map(x=>pic(x,'')));b.append(strip);
   b.onclick=()=>{
    if(f.startsWith('dog')){open();scrollTo(0,0)}
-   else{document.getElementById('msg').textContent='Nope. Try again!';deal()}
+   else{
+    // Big red X, then spin again.
+    const id=spin;for(const{b}of reels)b.disabled=true;
+    document.getElementById('wrong').classList.add('on');
+    setTimeout(()=>{if(id===spin)deal()},1000)}
   };
   return{b,strip}});
  // Never wait long on a slow connection.
@@ -94,7 +105,7 @@ const load=()=>{
  return{reels,still,ready}};
 const deal=async()=>{
  const id=++spin,box=document.getElementById('picks'),{reels,still,ready}=next||load();
- next=null;
+ next=null;document.getElementById('wrong').classList.remove('on');
  // Boxes stay empty until the photos can go straight into the spin.
  box.replaceChildren(...reels.map(()=>{const b=document.createElement('button');b.type='button';b.disabled=true;return b}));
  await ready;
