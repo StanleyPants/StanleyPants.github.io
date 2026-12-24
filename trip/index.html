@@ -63,6 +63,33 @@ footer a{color:var(--pink);font-weight:600}
 @keyframes slam{from{transform:scale(1.9) rotate(-14deg);opacity:0}}
 @media(prefers-reduced-motion:reduce){#wrong svg{animation:none}}
 #gate p{margin:0;min-height:1.5em;font-weight:600;font-size:18px}
+:root{--ink-face:light-dark(#7a3412,#4b3d78)}
+.orb{animation:rise 2.2s cubic-bezier(.2,1.3,.5,1) both,bob 6s 2.2s ease-in-out infinite alternate}
+.rays{transform-origin:712px 196px;animation:turn 40s linear infinite}
+.glow{transform-origin:712px 196px;animation:glow 3s ease-in-out infinite alternate}
+.stars circle{animation:twinkle 1.6s ease-in-out infinite alternate}
+.face{transform-origin:712px 196px;animation:tilt 12s ease-in-out infinite}
+.eye{transform-box:fill-box;transform-origin:center;animation:blink 12s infinite}.wink{animation-name:wink}
+.pupil{animation:look 12s ease-in-out infinite}
+.brows{animation:brows 12s ease-in-out infinite}
+.smile{animation:smile 12s infinite}.whistle{opacity:0;animation:whistle 12s infinite}
+.note{opacity:0;animation:note 12s linear infinite}
+.shine path{transform-box:fill-box;transform-origin:center;animation:shine 2.4s ease-in-out infinite alternate}.shine path:nth-child(2){animation-delay:-.8s}.shine path:nth-child(3){animation-delay:-1.6s}
+@keyframes rise{from{transform:translateY(190px)}}
+@keyframes bob{to{transform:translateY(-8px)}}
+@keyframes turn{to{transform:rotate(360deg)}}
+@keyframes glow{to{transform:scale(1.13);opacity:.12}}
+@keyframes twinkle{to{opacity:.2}}
+@keyframes tilt{0%,45%,100%{transform:none}15%{transform:rotate(-6deg)}32%{transform:rotate(6deg)}54%,66%,78%{transform:rotate(-7deg)}60%,72%,84%{transform:rotate(-1deg)}}
+@keyframes look{0%,6%,40%,46%,88%,100%{transform:none}10%,18%{transform:translate(-6px,1px)}23%,32%{transform:translate(6px,1px)}36%{transform:translate(0,7px)}52%,84%{transform:translate(-5px,-6px)}}
+@keyframes blink{0%,19%,22%,43%,46%,91%,94%,100%{transform:none}20.5%,44.5%,92.5%{transform:scaleY(.08)}}
+@keyframes wink{0%,19%,22%,43%,46%,100%{transform:none}20.5%,44.5%{transform:scaleY(.08)}}
+@keyframes brows{0%,46%,88%,100%{transform:none}52%,84%{transform:translateY(-6px)}}
+@keyframes smile{0%,48%,87%,100%{opacity:1}49%,86%{opacity:0}}
+@keyframes whistle{0%,48%,87%,100%{opacity:0}49%,86%{opacity:1}}
+@keyframes note{0%,50%{opacity:0;transform:none}53%{opacity:1}62%{transform:translate(-18px,-40px)}66%{opacity:1}72%,100%{opacity:0;transform:translate(-30px,-92px)}}
+@keyframes shine{to{transform:scaleX(.72)}}
+@media(prefers-reduced-motion:reduce){header svg *{animation:none!important}}
 </style></head><body>
 <div id="gate"><h1>Who is the cutest?</h1><div id="picks"></div><p>Tap on the right answer to enter</p>
 <div id="wrong"><svg viewBox="0 0 100 100" role="img" aria-label="Wrong answer"><path d="M16 16l68 68M84 16L16 84" stroke="#fff" stroke-width="25"/><path d="M16 16l68 68M84 16L16 84" stroke="#e0101b" stroke-width="18"/></svg></div></div>
@@ -129,9 +156,20 @@ document.addEventListener('visibilitychange',check);addEventListener('focus',che
 <svg viewBox="0 0 1200 520" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
 <defs><linearGradient id="k" x2="0" y2="1"><stop style="stop-color:var(--sky1)"/><stop offset="1" style="stop-color:var(--sky2)"/></linearGradient><linearGradient id="s" x2="0" y2="1"><stop style="stop-color:var(--sea1)"/><stop offset="1" style="stop-color:var(--sea2)"/></linearGradient></defs>
 <path fill="url(#k)" d="M0 0h1200v300H0z"/>
-<circle cx="800" cy="215" r="70" fill="var(--sun)"/>
+<g class="stars" fill="light-dark(transparent,#fdf0c8)"><circle cx="600" cy="60" r="3" style="animation-delay:-0s"/><circle cx="655" cy="110" r="2" style="animation-delay:-1.1s"/><circle cx="820" cy="70" r="3" style="animation-delay:-2s"/><circle cx="880" cy="40" r="2" style="animation-delay:-0.5s"/><circle cx="560" cy="150" r="2" style="animation-delay:-1.7s"/><circle cx="770" cy="30" r="2" style="animation-delay:-2.6s"/><circle cx="1080" cy="50" r="3" style="animation-delay:-0.9s"/><circle cx="1150" cy="110" r="2" style="animation-delay:-2.2s"/><circle cx="480" cy="50" r="2" style="animation-delay:-1.4s"/><circle cx="300" cy="130" r="2" style="animation-delay:-0.3s"/></g>
+<g class="orb"><g class="rays" fill="light-dark(#ffb01f,transparent)"><path d="M703 116h18l-9 -20z" transform="rotate(0 712 196)"/><path d="M703 116h18l-9 -28z" transform="rotate(30 712 196)"/><path d="M703 116h18l-9 -20z" transform="rotate(60 712 196)"/><path d="M703 116h18l-9 -28z" transform="rotate(90 712 196)"/><path d="M703 116h18l-9 -20z" transform="rotate(120 712 196)"/><path d="M703 116h18l-9 -28z" transform="rotate(150 712 196)"/><path d="M703 116h18l-9 -20z" transform="rotate(180 712 196)"/><path d="M703 116h18l-9 -28z" transform="rotate(210 712 196)"/><path d="M703 116h18l-9 -20z" transform="rotate(240 712 196)"/><path d="M703 116h18l-9 -28z" transform="rotate(270 712 196)"/><path d="M703 116h18l-9 -20z" transform="rotate(300 712 196)"/><path d="M703 116h18l-9 -28z" transform="rotate(330 712 196)"/></g>
+<circle class="glow" cx="712" cy="196" r="86" fill="var(--sun)" opacity=".25"/>
+<circle cx="712" cy="196" r="70" fill="var(--sun)"/>
+<g fill="light-dark(transparent,#e3d3a2)"><circle cx="674" cy="158" r="9"/><circle cx="724" cy="144" r="6"/><circle cx="762" cy="174" r="7"/></g>
+<g class="face"><g fill="light-dark(#ff8f4d,#f0b9a8)" opacity=".65"><circle cx="669" cy="212" r="10"/><circle cx="755" cy="212" r="10"/></g>
+<g class="brows" fill="none" stroke="var(--ink-face)" stroke-width="4" stroke-linecap="round"><path d="M677 168q11 -9 22 -2M725 166q11 -7 22 2"/></g>
+<g class="eye"><ellipse cx="689" cy="190" rx="13" ry="15" fill="#fff"/><circle class="pupil" cx="689" cy="191" r="6.5" fill="#2b1a12"/></g>
+<g class="eye wink"><ellipse cx="735" cy="190" rx="13" ry="15" fill="#fff"/><circle class="pupil" cx="735" cy="191" r="6.5" fill="#2b1a12"/></g>
+<path class="smile" d="M685 216q27 32 54 0q-27 9 -54 0z" fill="var(--ink-face)" stroke="var(--ink-face)" stroke-width="4" stroke-linejoin="round"/>
+<g class="whistle"><ellipse cx="704" cy="227" rx="10" ry="11" fill="light-dark(#e8673c,#c98d8d)"/><ellipse cx="703" cy="227" rx="4.5" ry="5.5" fill="var(--ink-face)"/></g></g>
+<g fill="light-dark(#8a2f5c,#fdf0c8)"><path class="note" style="animation-delay:0s" d="M628 226v-27l18 -5v26a8 6.5 0 1 1 -4 -5v-12l-10 3v21a8 6.5 0 1 1 -4 -1z"/><path class="note" style="animation-delay:0.8s" d="M628 226v-27l18 -5v26a8 6.5 0 1 1 -4 -5v-12l-10 3v21a8 6.5 0 1 1 -4 -1z"/><path class="note" style="animation-delay:1.6s" d="M628 226v-27l18 -5v26a8 6.5 0 1 1 -4 -5v-12l-10 3v21a8 6.5 0 1 1 -4 -1z"/></g></g>
 <path fill="url(#s)" d="M0 270h1200v200H0z"/>
-<g fill="var(--sun)" opacity=".55"><path d="M735 284h130l-12 7H747zM752 302h96l-10 6h-76zM766 320h70l-9 6h-52z"/></g>
+<g class="shine" transform="translate(-88)" fill="var(--sun)" opacity=".55"><path d="M735 284h130l-12 7H747z"/><path d="M752 302h96l-10 6h-76z"/><path d="M766 320h70l-9 6h-52z"/></g>
 <path fill="#fff" d="M560 292l0-70 44 62zM553 292v-54l-30 48z"/><path fill="var(--trunk)" d="M516 294h98l-16 15h-68z"/>
 <path fill="#fff" opacity=".8" d="M0 405c160-34 300 24 470 2s300-52 460-22 190 8 270-6v40H0z"/>
 <path fill="var(--sand)" d="M0 422c160-34 300 24 470 2s300-52 460-22 190 8 270-6v130H0z"/>
