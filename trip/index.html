@@ -36,7 +36,6 @@ ol{list-style:none;margin:0;padding:0;display:grid;gap:20px}
 li{display:grid;grid-template-columns:96px minmax(0,1fr);gap:16px}
 time{font-weight:800;font-size:18px;font-variant-numeric:tabular-nums}
 h3{font-size:18px;line-height:1.35;margin:0}
-li p b{color:var(--ink)}
 li p{margin:3px 0 0;color:var(--soft);max-width:66ch}
 .open{margin:0;color:var(--soft)}
 footer{padding-block:28px 48px;border-top:2px solid var(--line);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px;margin-top:0}
@@ -110,32 +109,32 @@ addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
 // Confirmed bookings only. To add one, put [time, title, details] in that day's list.
 const days=[
 [22,'Tue','Travel day',[
- ['10:40 am','Nitzan flies to Cancún','JetBlue 1851 from New York JFK, Terminal 5. Delayed from 9:40 am.<br>Confirmation <b>JHRYHW</b>'],
+ ['10:40 am','Nitzan flies to Cancún','JetBlue 1851 from New York JFK, Terminal 5. Delayed from 9:40 am.<br>Confirmation JHRYHW'],
  ['2:46 pm','Land in Cancún','Latest estimate from JetBlue. Originally 2:00 pm.'],
- ['On arrival','Private van to the hotel','Happy Shuttle Cancun, one way from Cancún airport.<br>Confirmation <b>892811</b>, Nitzan'],
+ ['On arrival','Private van to the hotel','Happy Shuttle Cancun, one way from Cancún airport.<br>Confirmation 892811, Nitzan'],
  ['3:00 pm','Hotel check-in','']]],
 [23,'Wed','',[
  ['6:30 pm','Dinner at La Hacienda','The Ginas and the Justins, 2 adults each.'],
  ['6:45 pm','Dinner at La Hacienda','The Ruthie, 2 adults.']]],[24,'Thu','Christmas Eve',[
- ['All day','Xcaret Park tickets','Park admission for Dec 24. Show the tickets at the park ticket office.<br>Purchase numbers <b>PW2785150</b> and <b>PW2785155</b>, Nitzan'],
- ['9:45 am','Van 1 to Xcaret Park','The Tals. From Grand Riviera Princess. Luxury Transfers Riviera.<br>Confirmation <b>LTR-Q6C2ZX</b>, Nitzan'],
- ['10:00 am','Van 2 to Xcaret Park','The Ginas, the Nanettes and the Jackays. From Grand Riviera Princess. Luxury Transfers Riviera.<br>Confirmation <b>LTR-B9BFZY</b>, Nitzan'],
- ['10:00 am','Van 3 to Xcaret Park','The Justins, the Shmuliks, the Ruthie, the Marbs and the Ronis. From Grand Riviera Princess. Luxury Transfers Riviera.<br>Confirmation <b>LTR-B9BFZY</b>, Nitzan'],
- ['6:00 pm','Vans 2 and 3 back to the hotel','Pickup at Xcaret Park.<br>Confirmation <b>LTR-B9BFZY</b>'],
- ['6:30 pm','Van 1 back to the hotel','The Tals. Pickup at Xcaret Park.<br>Confirmation <b>LTR-Q6C2ZX</b>'],
+ ['All day','Xcaret Park tickets','Park admission for Dec 24. Show the tickets at the park ticket office.<br>Purchase numbers PW2785150 and PW2785155, Nitzan'],
+ ['9:45 am','Van 1 to Xcaret Park','The Tals. From Grand Riviera Princess. Luxury Transfers Riviera.<br>Confirmation LTR-Q6C2ZX, Nitzan'],
+ ['10:00 am','Van 2 to Xcaret Park','The Ginas, the Nanettes and the Jackays. From Grand Riviera Princess. Luxury Transfers Riviera.<br>Confirmation LTR-B9BFZY, Nitzan'],
+ ['10:00 am','Van 3 to Xcaret Park','The Justins, the Shmuliks, the Ruthie, the Marbs and the Ronis. From Grand Riviera Princess. Luxury Transfers Riviera.<br>Confirmation LTR-B9BFZY, Nitzan'],
+ ['6:00 pm','Vans 2 and 3 back to the hotel','Pickup at Xcaret Park.<br>Confirmation LTR-B9BFZY'],
+ ['6:30 pm','Van 1 back to the hotel','The Tals. Pickup at Xcaret Park.<br>Confirmation LTR-Q6C2ZX'],
  ['8:15 pm','Dinner at Galerie','Everyone.']]],[25,'Fri','Christmas Day',[
  ['7:15 pm','Dinner at La Vaqueria','The Justins, the Ginas, the Nanettes, the Ruthie and the Jackays.'],
  ['7:45 pm','Dinner at La Vaqueria','The Ronis, the Tals, the Shmuliks and the Marbs.']]],
 [26,'Sat','Jeff and Nanette leave',[
  ['3:00 pm','Transportation to Cancún airport','For Jeff and Nanette.'],
- ['6:35 pm','Jeff and Nanette fly to New York JFK','JetBlue 1052, Terminal 4, seats 12D and 12C. Lands 10:26 pm.<br>Confirmation <b>KKUNXD</b>']]],
+ ['6:35 pm','Jeff and Nanette fly to New York JFK','JetBlue 1052, Terminal 4, seats 12D and 12C. Lands 10:26 pm.<br>Confirmation KKUNXD']]],
 [27,'Sun','Ariel leaves',[
  ['3:00 pm','Transportation to Cancún airport','For Ariel.'],
- ['6:35 pm','Ariel flies to New York JFK','JetBlue 1052, Terminal 4, seat 7F. Lands 10:26 pm.<br>Confirmation <b>EIQXOE</b>']]],
+ ['6:35 pm','Ariel flies to New York JFK','JetBlue 1052, Terminal 4, seat 7F. Lands 10:26 pm.<br>Confirmation EIQXOE']]],
 [28,'Mon','',[]],
 [29,'Tue','Heading home',[
  ['12:00 pm','Hotel check-out',''],
- ['6:35 pm','Nitzan flies to New York JFK','JetBlue 1052, Terminal 4, seat 4C.<br>Confirmation <b>LCNIYH</b>'],
+ ['6:35 pm','Nitzan flies to New York JFK','JetBlue 1052, Terminal 4, seat 4C.<br>Confirmation LCNIYH'],
  ['10:26 pm','Land at JFK','']]]];
 const f=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Cancun',year:'numeric',month:'2-digit',day:'2-digit'});
 const p=Object.fromEntries(f.formatToParts(new Date()).map(x=>[x.type,x.value]));
