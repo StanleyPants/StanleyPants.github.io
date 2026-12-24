@@ -62,7 +62,6 @@ const root=document.documentElement,dogs=5,people=26;
 const n=k=>Math.floor(Math.random()*k),pad=i=>String(i).padStart(2,'0');
 const mix=a=>{for(let i=a.length-1;i>0;i--){const j=n(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
 const open=()=>{root.classList.remove('locked');document.getElementById('gate').remove()};
-let seen=false;try{seen=localStorage.getItem('trip-open')==='1'}catch{}
 const deal=()=>{
  const two=mix(Array.from({length:people},(_,i)=>`p${pad(i+1)}`)).slice(0,2);
  const box=document.getElementById('picks');box.replaceChildren();
@@ -70,10 +69,12 @@ const deal=()=>{
   const b=document.createElement('button'),m=new Image();
   b.type='button';m.alt=`Photo ${i+1}`;m.width=m.height=480;m.src=`photos/${f}.jpg`;b.append(m);
   b.onclick=()=>{
-   if(f.startsWith('dog')){try{localStorage.setItem('trip-open','1')}catch{}open();scrollTo(0,0)}
+   if(f.startsWith('dog')){open();scrollTo(0,0)}
    else{document.getElementById('msg').textContent='Nope. Try again!';deal()}
   };box.append(b)})};
-seen?open():deal();
+deal();
+// Ask again when a phone restores the page from memory.
+addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
 }</script>
 <header>
 <svg viewBox="0 0 1200 520" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
