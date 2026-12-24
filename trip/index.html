@@ -71,10 +71,11 @@ const check=()=>{if(!root.classList.contains('locked')&&Date.now()-last>=idle){l
 const active=()=>{if(!check())last=Date.now()};
 const all=[...Array.from({length:people},(_,i)=>`p${pad(i+1)}`),...Array.from({length:dogs},(_,i)=>`dog${i+1}`)];
 const calm=matchMedia('(prefers-reduced-motion:reduce)');
-let spin=0;
+let spin=0,next;
 // Slot machine: each photo sits on top of a strip of others that rolls past, stopping left to right.
-const deal=async()=>{
- const id=++spin,box=document.getElementById('picks'),still=calm.matches;
+// Build a set of reels out of sight and load its photos.
+const load=()=>{
+ const still=calm.matches;
  const three=mix([`dog${n(dogs)+1}`,...mix(all.slice(0,people)).slice(0,2)]);
  const extra=still?[]:mix(all.filter(f=>!three.includes(f))).slice(0,6);
  const pic=(f,alt)=>{const m=new Image();m.alt=alt;m.width=m.height=480;m.src=`photos/${f}.jpg`;return m};
@@ -87,16 +88,24 @@ const deal=async()=>{
    if(f.startsWith('dog')){open();scrollTo(0,0)}
    else{document.getElementById('msg').textContent='Nope. Try again!';deal()}
   };
-  strip.style.transform=`translateY(-${100*(strip.childElementCount-1)/strip.childElementCount}%)`;
   return{b,strip}});
- box.replaceChildren(...reels.map(x=>x.b));
- // Start once the photos are in, but never wait long on a slow connection.
- await Promise.race([Promise.allSettled([...box.querySelectorAll('img')].map(m=>m.decode())),new Promise(k=>setTimeout(k,2500))]);
+ // Never wait long on a slow connection.
+ const ready=Promise.race([Promise.allSettled(reels.flatMap(({b})=>[...b.querySelectorAll('img')].map(m=>m.decode()))),new Promise(k=>setTimeout(k,2500))]);
+ return{reels,still,ready}};
+const deal=async()=>{
+ const id=++spin,box=document.getElementById('picks'),{reels,still,ready}=next||load();
+ next=null;
+ // Boxes stay empty until the photos can go straight into the spin.
+ box.replaceChildren(...reels.map(()=>{const b=document.createElement('button');b.type='button';b.disabled=true;return b}));
+ await ready;
  if(id!==spin)return;
+ box.replaceChildren(...reels.map(x=>x.b));
  await Promise.allSettled(reels.map(({strip},i)=>{
-  const from=strip.style.transform;strip.style.transform='';
-  return still?0:strip.animate([{transform:from},{transform:'none'}],{duration:1200+i*600,easing:'cubic-bezier(.2,.55,.25,1)'}).finished}));
- if(id===spin)for(const{b}of reels)b.disabled=false};
+  const c=strip.childElementCount;
+  return still?0:strip.animate([{transform:`translateY(-${100*(c-1)/c}%)`},{transform:'none'}],{duration:1200+i*600,easing:'cubic-bezier(.2,.55,.25,1)'}).finished}));
+ if(id!==spin)return;
+ for(const{b}of reels)b.disabled=false;
+ next=load()};
 deal();
 // Ask again when a phone restores the page from memory.
 addEventListener('pageshow',e=>{if(e.persisted)lock()});
