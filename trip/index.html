@@ -60,7 +60,13 @@ footer a{color:var(--pink);font-weight:600}
 const root=document.documentElement,dogs=5,people=41;
 const n=k=>Math.floor(Math.random()*k),pad=i=>String(i).padStart(2,'0');
 const mix=a=>{for(let i=a.length-1;i>0;i--){const j=n(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
-const open=()=>{root.classList.remove('locked');document.getElementById('gate').remove()};
+const hint='Tap on the right answer to enter',idle=10*60*1000;
+let last=0;
+const open=()=>{last=Date.now();root.classList.remove('locked')};
+const lock=()=>{root.classList.add('locked');document.getElementById('msg').textContent=hint;deal();scrollTo(0,0)};
+// Ask again after 10 minutes without a tap, scroll or key press.
+const check=()=>{if(!root.classList.contains('locked')&&Date.now()-last>=idle){lock();return true}};
+const active=()=>{if(!check())last=Date.now()};
 const deal=()=>{
  const two=mix(Array.from({length:people},(_,i)=>`p${pad(i+1)}`)).slice(0,2);
  const box=document.getElementById('picks');box.replaceChildren();
@@ -73,7 +79,9 @@ const deal=()=>{
   };box.append(b)})};
 deal();
 // Ask again when a phone restores the page from memory.
-addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
+addEventListener('pageshow',e=>{if(e.persisted)lock()});
+for(const t of ['pointerdown','keydown','scroll','touchmove','wheel'])addEventListener(t,active,{passive:true});
+document.addEventListener('visibilitychange',check);addEventListener('focus',check);setInterval(check,5000);
 }</script>
 <header>
 <svg viewBox="0 0 1200 520" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
