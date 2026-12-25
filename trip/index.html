@@ -178,7 +178,7 @@ const load=()=>{
  const still=calm.matches;
  const three=mix([`dog${n(dogs)+1}`,...mix(all.slice(0,people)).slice(0,2)]);
  const extra=still?[]:mix(all.filter(f=>!three.includes(f))).slice(0,6);
- const pic=(f,alt)=>{const m=new Image();m.alt=alt;m.width=m.height=480;m.src=`photos/${f}.jpg?v=3`;return m};
+ const pic=(f,alt)=>{const m=new Image();m.alt=alt;m.width=m.height=480;m.src=`photos/${f}.jpg?v=4`;return m};
  const reels=three.map((f,i)=>{
   const b=document.createElement('button'),strip=document.createElement('div'),m=pic(f,`Photo ${i+1}`);
   const roll=extra.map((_,k)=>extra[(k+i*2)%extra.length]);
