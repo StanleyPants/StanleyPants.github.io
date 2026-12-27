@@ -309,8 +309,10 @@ const days=[
  ['7:15 pm','Dinner at La Hacienda','Everyone.']]],
 [29,'Tue','Heading home',[
  ['12:00 pm','Hotel check-out',''],
- ['6:35 pm','Nitzan flies to New York JFK','JetBlue 1052, Terminal 4, seat 4C.<br>Confirmation LCNIYH'],
- ['10:26 pm','Land at JFK','']]]];
+ ['5:35 pm','Flight to Atlanta','Delta 595. Lands 8:25 pm.<br>Shmulik 11D, Roni 11B, Lee 11A<br>Confirmation H5EEPN'],
+ ['5:40 pm','Flight to Los Angeles','United 1277. Lands 8:02 pm.<br>Barb 21A, Mark 21C<br>Confirmation F7DKNR'],
+ ['6:35 pm','Flight to New York JFK','JetBlue 1052, Terminal 4. Lands 10:26 pm.<br>Justin 3D, Jackie 3E, Ruthie 4A, Greg 4D, Micah 4E, Noah 4F<br>Confirmation GJTUXG<br>Nitzan 4C<br>Confirmation LCNIYH<br>Maayan 4B<br>Confirmation ELVPEF'],
+ ['7:00 pm','Flight to Newark','United 1047. Lands 10:50 pm.<br>Gina 20A, Luis 20C<br>Confirmation GSMXGJ']]]];
 const f=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Cancun',year:'numeric',month:'2-digit',day:'2-digit'});
 const p=Object.fromEntries(f.formatToParts(new Date()).map(x=>[x.type,x.value]));
 const today=p.year==='2026'&&p.month==='12'?+p.day:0,$=i=>document.getElementById(i);
