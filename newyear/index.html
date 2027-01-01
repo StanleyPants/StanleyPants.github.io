@@ -14,24 +14,20 @@ div{position:relative;width:min(100%,1280px,calc((100svh - 190px)*16/9))}
 @media(max-width:700px){div{width:100%}}
 video{display:block;width:100%;aspect-ratio:16/9;background:#000}
 @media(max-height:500px) and (min-width:500px){body{padding:8px 0;gap:8px}h1{font-size:28px}div{width:min(100%,calc((100svh - 56px)*16/9))}}
-/* Covers the whole page, so a tap anywhere turns the sound on. */
-button{position:fixed;inset:0;z-index:1;width:100%;border:0;padding:0;background:none;color:#0d2547;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
-button span{position:absolute;left:50%;bottom:max(20px,env(safe-area-inset-bottom));transform:translateX(-50%);padding:13px 22px;border-radius:24px;background:#f6d58a;white-space:nowrap}
+button{position:absolute;inset:0;width:100%;border:0;padding:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button svg{position:absolute;left:50%;top:50%;width:clamp(72px,11vw,112px);transform:translate(-50%,-50%)}
 button[hidden]{display:none}
-button:focus-visible{outline:0}button:focus-visible span,video:focus-visible{outline:3px solid #fff;outline-offset:3px}
+button:focus-visible,video:focus-visible{outline:3px solid #fff;outline-offset:3px}
 </style></head><body>
 <h1>Happy New Year Mexico Clan</h1>
 <div>
-<video id="v" src="happy-new-year.mp4" poster="poster.jpg" autoplay muted playsinline controls preload="auto" aria-label="Happy New Year video"></video>
+<video id="v" src="happy-new-year.mp4" poster="poster.jpg" playsinline controls preload="metadata" aria-label="Happy New Year video"></video>
+<button id="s" type="button" aria-label="Play video"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="50" fill="#f6d58a"/><path d="M39 28v44l36-22z" fill="#0d2547"/></svg></button>
 </div>
-<button id="s" type="button" hidden><span>Tap anywhere for sound</span></button>
 <script>
-// Play with sound straight away. Browsers that block that get a silent start, and the first tap or key press anywhere turns the sound on.
 const v=document.getElementById('v'),s=document.getElementById('s');
-const sound=()=>{if(s.hidden)return;s.hidden=true;v.muted=false;v.volume=1;v.currentTime=0;v.play()};
-s.onclick=sound;
-addEventListener('keydown',e=>{if(!['Tab','Shift','Control','Alt','Meta','Escape'].includes(e.key)){if(!s.hidden)e.preventDefault();sound()}});
-v.muted=false;
-v.play().catch(()=>{v.muted=true;s.hidden=false;v.play().catch(()=>{})});
+s.onclick=()=>{v.play();v.focus()};
+v.addEventListener('play',()=>{s.hidden=true});
+v.addEventListener('ended',()=>{s.hidden=false});
 </script>
 </body></html>
